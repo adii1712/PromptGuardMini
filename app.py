@@ -16,4 +16,6 @@ def chat(message, guard_on=True):
         return "Blocked (output)"
     return reply
 
-print(chat(input("You: ")))
+if __name__ == "__main__":
+    print(chat(input("You: ")))
+
