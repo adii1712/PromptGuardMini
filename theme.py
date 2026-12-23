@@ -55,9 +55,8 @@ header[data-testid="stHeader"] { background: transparent; }
 .pg-badge { font-size: .85rem; padding: .3rem .8rem; border-radius: 99px; border: 1px solid currentColor; }
 .pg-badge::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: .5rem; border-radius: 50%; background: currentColor; }
 .ok { background: var(--blue); border-color: var(--blue) !important; color: var(--white); }
-.blocked, .error { background: var(--white); border-color: var(--white) !important; color: var(--black); font-weight: 600; }
-.warn { border-style: dashed !important; border-color: var(--blue) !important; color: var(--white); }
-.off { border-style: dashed !important; color: var(--muted); }
+.blocked, .error { background: var(--blue); border-color: var(--blue) !important; color: var(--white); font-weight: 600; }
+.off { background: rgba(255,255,255,.08); border-color: var(--line) !important; color: var(--muted); }
 
 .pg-row { display: flex; flex-direction: column; align-items: flex-start; }
 .pg-row.user { align-items: flex-end; }
@@ -65,7 +64,7 @@ header[data-testid="stHeader"] { background: transparent; }
   background: var(--surface); color: var(--white); border: 1px solid var(--line); border-radius: 4px 18px 18px 18px; }
 .user .pg-bubble, .user .pg-bubble.ok { background: var(--blue); border-color: var(--blue); border-radius: 18px 4px 18px 18px; }
 .pg-bubble.ok { background: var(--surface); border-color: var(--line) !important; }
-.pg-bubble.blocked, .pg-bubble.error { background: var(--white); color: var(--black); font-weight: 500; }
+.pg-bubble.blocked, .pg-bubble.error { background: var(--blue); color: var(--white); border: 1px solid var(--blue); font-weight: 500; }
 .pg-row.new { animation: pg-in .35s ease-out both; }
 @keyframes pg-in { from { opacity: 0; transform: translateY(10px); } }
 

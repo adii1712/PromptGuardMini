@@ -15,14 +15,21 @@ state.setdefault("guard_on", True)
 
 
 def trace_for(result):
-    """Build the pipeline trace from the structured chat() result."""
+    """Build the pipeline trace from the structured chat() result.
+
+    Maps internal states to UI badge classes: ok / blocked / off.
+    Never emits rule codes or "not active yet" placeholders.
+    """
     trace = list(result.get("trace", []))
-    # Normalize to (label, state) pairs for the UI badge.
     out = []
     for label, state in trace:
         state = (state or "ok").lower()
         if state in ("skipped", "unavailable"):
             state = "off"
+        elif state == "passed":
+            state = "ok"
+        elif state not in ("ok", "blocked", "off"):
+            state = "ok"
         out.append((label, state))
     return out
 

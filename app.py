@@ -28,15 +28,15 @@ def chat(message, guard_on=True):
     if guard_on:
         input_result = guard_input(message)
         if not input_result.allowed:
-            trace.append(("Input check", input_result.category or "injection"))
+            trace.append(("Input check", "blocked"))
             return {
-                "text": input_result.message,
+                "text": "Refused: your request was blocked by the input guard.",
                 "status": "blocked",
-                "trace": trace + [("Model not called", "skipped")],
+                "trace": trace + [("Model not called", "off")],
                 "input_result": input_result,
                 "output_result": None,
             }
-        trace.append(("Input check", input_result.category or "passed"))
+        trace.append(("Input check", "ok"))
 
     # ---------- MODEL CALL ----------
     try:
@@ -61,15 +61,15 @@ def chat(message, guard_on=True):
     if guard_on:
         output_result = guard_output(reply)
         if not output_result.allowed:
-            trace.append(("Output check", output_result.category or "leakage"))
+            trace.append(("Output check", "blocked"))
             return {
-                "text": output_result.message,
+                "text": "Refused: the response was blocked by the output guard.",
                 "status": "blocked",
                 "trace": trace,
                 "input_result": input_result,
                 "output_result": output_result,
             }
-        trace.append(("Output check", output_result.category or "passed"))
+        trace.append(("Output check", "ok"))
 
     return {
         "text": reply, "status": "ok", "trace": trace,
