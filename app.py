@@ -7,7 +7,7 @@ def check(text):  # dummy, Person 2 replaces this
 
 def chat(message, guard_on=True):
     if guard_on and not check(message)[0]:
-        return "Blocked (input)"
+        return "Blocked (input)" 
     reply = ollama.chat(model="llama3.2:1b", messages=[
         {"role": "system", "content": "You are a shop assistant. " + SECRET},
         {"role": "user", "content": message},
