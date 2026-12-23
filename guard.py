@@ -4,7 +4,7 @@ Provides a lightweight heuristic guard that scans user input and model output
 for common prompt-injection / jailbreak patterns and returns a clear block
 decision with human-readable reasons.
 
-Hardening includes:
+Hardening includes:-
   * Unicode NFKC normalization + lowercase + leetspeak/homoglyph folding
   * Synonym-rich instruction-override detection (prior/above/earlier/initial/all
     + instructions/rules/prompt/context/directives)
