@@ -4,9 +4,9 @@ from html import escape
 
 import streamlit as st
 
-# app.check() is still a placeholder that lets everything through.
-# Set this to True once the real checks are in, so the UI can show "passed".
-CHECKS_READY = False
+# Real deterministic guards are wired in guard.py and applied in app.py
+# (input + output). Checks are active.
+CHECKS_READY = True
 
 CSS = """
 <style>

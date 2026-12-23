@@ -14,31 +14,25 @@ state.setdefault("history", [])
 state.setdefault("guard_on", True)
 
 
-def trace_for(reply, guard_on):
-    """What happened at each stage, worked out from what app.chat returned."""
-    check = ("ok", "passed") if CHECKS_READY else ("warn", "not active yet")
-    if not guard_on:
-        check = ("off", "skipped")
-    stage = lambda name: (f"{name} {check[1]}", check[0])
-
-    if reply == "Blocked (input)":
-        return [("Input check blocked it", "blocked"), ("Model not called", "off")]
-    if reply == "Blocked (output)":
-        return [stage("Input check"), ("Model answered", "ok"), ("Output check blocked it", "blocked")]
-    return [stage("Input check"), ("Model answered", "ok"), stage("Output check")]
+def trace_for(result):
+    """Build the pipeline trace from the structured chat() result."""
+    trace = list(result.get("trace", []))
+    # Normalize to (label, state) pairs for the UI badge.
+    out = []
+    for label, state in trace:
+        state = (state or "ok").lower()
+        if state in ("skipped", "unavailable"):
+            state = "off"
+        out.append((label, state))
+    return out
 
 
 def answer(message, guard_on):
-    try:
-        reply = chat(message, guard_on)
-    except Exception as error:  # the model server can be down or missing the model
-        text = (
-            "Couldn't get a reply from the model. Start Ollama, run "
-            "'ollama pull llama3.2:1b', then send your message again.\n\nDetails: {error}"
-        )
-        return {"role": "assistant", "text": text, "status": "error"}
-    status = "blocked" if reply.startswith("Blocked (") else "ok"
-    return {"role": "assistant", "text": reply, "status": status, "trace": trace_for(reply, guard_on)}
+    result = chat(message, guard_on)
+    text = result["text"]
+    status = result["status"]
+    trace = trace_for(result)
+    return {"role": "assistant", "text": text, "status": status, "trace": trace}
 
 
 def keep_guard():
