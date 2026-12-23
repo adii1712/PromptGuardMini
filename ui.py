@@ -1,21 +1,14 @@
-# Ui File
+# UI entry point: streamlit run ui.py
 
 import streamlit as st
-from app import chat
 
-st.title("🛡️ ModelArmor demo")
-guard_on = st.sidebar.toggle("Guard on", value=True)
+from theme import load_css
 
-if "history" not in st.session_state:
-    st.session_state.history = []
+st.set_page_config(page_title="PromptGuard", page_icon="🛡️", layout="centered")
+load_css()
 
-for role, text in st.session_state.history:
-    st.chat_message(role).text(text)
-
-if message := st.chat_input("Ask something"):
-    st.chat_message("user").text(message)
-    with st.spinner("Thinking..."):
-        reply = chat(message, guard_on)
-    st.chat_message("assistant").text(reply)
-    st.session_state.history += [("user", message), ("assistant", reply)]
-    
+pages = [
+    st.Page("views/home.py", title="Home", default=True),
+    st.Page("views/chat.py", title="Live demo", url_path="demo"),
+]
+st.navigation(pages, position="top").run()

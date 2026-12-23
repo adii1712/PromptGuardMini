@@ -1,0 +1,14 @@
+# Three colours only: midnight black, electric blue, white.
+[theme]
+base = "dark"
+primaryColor = "#1F5BFF"
+backgroundColor = "#05060F"
+secondaryBackgroundColor = "#05060F"
+textColor = "#FFFFFF"
+linkColor = "#FFFFFF"
+borderColor = "rgba(31, 91, 255, 0.45)"
+showWidgetBorder = true
+showSidebarBorder = true
+
+[client]
+toolbarMode = "minimal"
