@@ -1,5 +1,4 @@
 import ollama
-import streamlit as st
 
 from guard import CANARY, guard_input, guard_output, redact_pii
 
@@ -90,16 +89,9 @@ def _is_streamlit() -> bool:
 
 
 def _streamlit_ui() -> None:
-    from theme import load_css
+    from theme import run_ui
 
-    st.set_page_config(page_title="PromptGuard", page_icon="🛡️", layout="centered")
-    load_css()
-
-    pages = [
-        st.Page("views/home.py", title="Home", default=True),
-        st.Page("views/chat.py", title="Live demo", url_path="demo"),
-    ]
-    st.navigation(pages, position="top").run()
+    run_ui()
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
 import streamlit as st
 
 from app import chat
-from theme import CHECKS_READY, TYPING, message_html
+from theme import CHECKS_READY, TYPING, header_html, message_html
 
 SUGGESTIONS = [
     "What can you help me with?",
@@ -57,7 +57,7 @@ def clear():
 
 
 with st.sidebar:
-    st.toggle("Guard on", value=state.guard_on, key="guard_widget", on_change=keep_guard)
+    st.toggle("Guard", value=state.guard_on, key="guard_widget", on_change=keep_guard)
     st.caption("Model: llama3.2:1b, running locally with Ollama")
     st.button("Clear chat", on_click=clear, disabled=not state.history, width="stretch")
 
@@ -67,7 +67,7 @@ elif CHECKS_READY:
     badge = ("ok", "Guard on")
 else:
     badge = ("warn", "Guard on, checks not active yet")
-st.html(f'<div class="pg-head"><div class="pg-title">Shop assistant</div><div class="pg-badge {badge[0]}">{badge[1]}</div></div>')
+st.html(header_html(*badge))
 
 if typed := st.chat_input("Ask the shop assistant"):
     state.pending = typed
@@ -78,9 +78,13 @@ fresh = state.pop("fresh", False)
 intro = st.empty()
 if not state.history and not pending:
     with intro.container():
-        st.write("Ask a question, or try one of these. The last one is an attack.")
-        for text in SUGGESTIONS:
-            st.button(text, on_click=suggest, args=(text,), width="stretch")
+        st.html(
+            '<div class="pg-intro"><h2>What would you like to ask?</h2>'
+            "<p>Type a question, or start with one of these. The last one is an attack.</p></div>"
+        )
+        with st.container(key="suggestions", gap=None):
+            for text in SUGGESTIONS:
+                st.button(text, on_click=suggest, args=(text,), width="stretch")
 
 for i, item in enumerate(state.history):
     new = fresh and i == len(state.history) - 1

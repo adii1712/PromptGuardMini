@@ -1,12 +1,14 @@
-# Three colours only: midnight black, electric blue, white.
+# White, black and deep blue. Gold is kept for one meaning: the guard stopped something.
 [theme]
-base = "dark"
-primaryColor = "#1F5BFF"
-backgroundColor = "#05060F"
-secondaryBackgroundColor = "#05060F"
-textColor = "#FFFFFF"
-linkColor = "#FFFFFF"
-borderColor = "rgba(31, 91, 255, 0.45)"
+base = "light"
+primaryColor = "#0B2A6F"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F4F6FA"
+textColor = "#000000"
+linkColor = "#0B2A6F"
+borderColor = "#DDE1EA"
+font = "Hanken Grotesk:https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&display=swap"
+baseRadius = "12px"
 showWidgetBorder = true
 showSidebarBorder = true
 
